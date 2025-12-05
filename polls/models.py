@@ -31,7 +31,7 @@ class Profile(models.Model):
     #Поле для загрузки аватара
     avatar = models.ImageField(
         upload_to='avatars/',
-        blank=True,
-        null=True,
+        blank=False,
+        null=False,
         verbose_name='Аватар'
     )
