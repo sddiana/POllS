@@ -9,6 +9,17 @@
     <header>
         <nav>
             <a href="{% url 'polls:index' %}">Главная</a>
+            {% if user.is_authenticated %}
+
+                <form action="{% url 'polls:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+
+            {% else %}
+                <a href="{% url 'polls:login' %}">Вход</a>
+                <a href="{% url 'polls:register' %}">Регистрация</a>
+            {% endif %}
         </nav>
     </header>
     {% block content %}
